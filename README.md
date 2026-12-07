@@ -43,6 +43,67 @@ The SDK currently only supports C# (Both .NET Framework and Core) and Python but
 - Open-source at core
   - The SDK is licenced under the Apache 2.0 licence so you can freely use the SDK how you need it, and help develop it for everyone else
 
+## Installation
+
+Currently, the SplameiPlay File SDK support the .NET Framework, .NET (Core) and Python. You should pick the right guide based on your target OS, platform and language.
+
+### .NET (Core)
+
+This applies to .NET (Core) with x64 (64-bit), on Windows and Linux. Other platforms are not supported and may not run the SDK!
+
+1. Download the latest release from [GitHub Releases](https://github.com/splameiplay/splameiplay-file-sdk/releases) named `SplameiPlay.File.SDK.vX.X.X.X.Dotnet.Core.dll`
+	- `vX.X.X.X` indicates the version you intend to use or download
+    - If you can't update the SDK often to stay up-to-date or stability and security is your top priority, you should instead download the latest Long Term Support (LTS) release
+2. Install the SDK based on your IDE or/and codebase
+	- This may be by using an `Add reference` option within your code editor such as Visual Studio
+	- Instead, it may be by using a special directory for references or plugins such as what Unity does
+
+You can verify the SDK is installed by importing it when using the line `using SplameiPlay.SDK.File`. If it doesn't trigger an exception, the SDK should be installed!
+
+### .NET Framework
+
+This applies to the .NET Framework with x64 (64-bit), on Windows. Other platforms are not supported and may not run the SDK!
+
+1. Download the latest release from [GitHub Releases](https://github.com/splameiplay/splameiplay-file-sdk/releases) named `SplameiPlay.File.SDK.vX.X.X.X.Dotnet.Framework.dll`
+	- `vX.X.X.X` indicates the version you intend to use or download
+    - If you can't update the SDK often to stay up-to-date or stability and security is your top priority, you should instead download the latest Long Term Support (LTS) release
+2. Install the SDK based on your IDE or/and codebase
+	- This may be by using an `Add reference` option within your code editor such as Visual Studio
+	- Instead, it may be by using a special directory for references or plugins such as what Unity does
+
+You can verify the SDK is installed by importing it when using the line `using SplameiPlay.SDK.File`. If it doesn't trigger an exception, the SDK should be installed!
+
+### Python
+
+This applies to Python with x64 (64-bit), x86 (32-bit) or ARM64, on Windows and Linux. Other platforms are not supported and may not run the SDK!
+
+> [!TIP]
+> You should always set up a virtual environment with Python to prevent conflicts with other projects. This is often required on Linux based systems
+
+#### Using Pip (PyPi)
+
+1. Run `pip install splameiplay-file-sdk` to install the SDK
+    - You'll need an active internet connection to download the SDK. It's small and will only take a few seconds
+2. Verify it installed by importing it: `import SplameiPlay_File_SDK`
+
+> [!IMPORTANT]
+> Pip will always install the latest release, even if it includes breaking changes. You should always read the patch notes and check if the breaking change version number (the first one) increments before blindly updating
+
+> [!TIP]
+> To prevent people developing with different versions of the SDK, it's best to set a static version in a `requirements.txt` file so everyone works on the same version. You can then update the version in said file when we release a new version of the SDK
+
+#### Manual install
+
+1. Download the latest release from [GitHub Releases](https://github.com/splameiplay/splameiplay-file-sdk/releases) named `SplameiPlay.File.SDK.vX.X.X.X.Python.whl`
+	- `vX.X.X.X` indicates the version you intend to use or download
+    - If you can't update the SDK often to stay up-to-date or stability and security is your top priority, you should instead download the latest Long Term Support (LTS) release
+2. In the environment you wish to use, install the SDK using `pip install FILE_NAME`
+    - Replace `FILE_NAME` with the file name of the SDK wheel file you downloaded
+3. Verify it installed by importing it: `import SplameiPlay_File_SDK`
+
+> [!NOTE]
+> It's best to use Pip (PyPi) to install the SDK as it can automatically update the SDK for you (based on your codebase configuration), and tools like Dependabot can alert on SDK updates.
+
 ## Support
 
 ### Supported SDK versions
