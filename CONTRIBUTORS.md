@@ -6,5 +6,5 @@ If you want to contribute to the project, please read CONTRIBUTING.md!
 
 ---
 
-- Splamei (27 commits)
-- SplameiBot[bot] (1 commits)
+- Splamei (41 commits)
+- SplameiBot[bot] (2 commits)
