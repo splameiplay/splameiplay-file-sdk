@@ -95,6 +95,23 @@ def read_splameiplay_data(splameiplayData: List[str]) -> SplameiPlay_File_Data:
     return result
 
 def save_splameiplay_data(type: str, typeVersion: float, data: dict[str, dict[str, str]], allowEqualSignsInContentValues: bool = True, fileVersion: float = 1.1) -> str:
+    """Saves the content of a SplameiPlay file (to string)
+    
+    Args:
+        type: The type of SplameiPlay File
+        typeVersion: The version of the type of SplameiPlay File
+        data: The data to be saved
+        allowEqualSignsInContentValues: If equal signs should be allowed to be saved. This is known to cause issues with some SDK versions (default: True)
+        fileVersion: The explicit version to save as. In most usages, you don't need to set this (default: 1.1)
+
+    Returns:
+        The saved content of the SplameiPlay file
+
+    Raises:
+        CustomFileSyntaxException: Raised when a syntax error is present
+        CustomFileParseException: Raied when an error occurs when parsing the file
+    """
+    
     writer = Writer()
     
     if fileVersion == 1.1:
