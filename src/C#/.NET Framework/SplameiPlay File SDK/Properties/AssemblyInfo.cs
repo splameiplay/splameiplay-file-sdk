@@ -26,7 +26,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("SplameiPlay")]
 [assembly: AssemblyProduct("SplameiPlay File SDK (.NET Framework)")]
 [assembly: AssemblyCopyright("Copright (c) Splamei 2026. All Rights Reserved")]
-[assembly: AssemblyTrademark("Splamei")]
+[assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
 // Setting ComVisible to false makes the types in this assembly not visible
@@ -45,4 +45,4 @@ using System.Runtime.InteropServices;
 //      Revision
 //
 [assembly: AssemblyVersion("0.0.0.2")]
-[assembly: AssemblyFileVersion("0.0.0.1")]
+[assembly: AssemblyFileVersion("0.0.0.2")]
