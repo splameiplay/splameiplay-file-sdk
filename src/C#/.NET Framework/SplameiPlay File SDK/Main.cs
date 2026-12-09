@@ -22,10 +22,24 @@ namespace SplameiPlay.SDK.Files
 {
     public static class SplameiplayFiles
     {
+        public struct Version
+        {
+            public int breaking;
+            public int major;
+            public int minor;
+            public int prerelease;
+        }
+
         /// <summary>
         /// The version of the SplameiPlay File SDK
         /// </summary>
-        public static Version version { get; } = Assembly.GetExecutingAssembly().GetName().Version;
+        public static Version version { get; } = new Version()
+        {
+            breaking = Assembly.GetExecutingAssembly().GetName().Version.Major,
+            major = Assembly.GetExecutingAssembly().GetName().Version.Minor,
+            minor = Assembly.GetExecutingAssembly().GetName().Version.Build,
+            prerelease = Assembly.GetExecutingAssembly().GetName().Version.Revision
+        };
 
         /// <summary>
         /// Determains if the SplameiPlay File SDK is a pre-release version
