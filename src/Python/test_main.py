@@ -12,11 +12,11 @@
  See the License for the specific language governing permissions and
  limitations under the License."""
 
-import SplameiPlay_File_SDK, pytest
+import splameiplay_file_sdk, pytest
 
 def test_splameiplay_read():
     payload = ["Version=1.1", "Type=Hello", "TypeVersion=1.1", "", "Hello=World", "Hi", "/Section", "Key=Line\\nValue"]
-    result = SplameiPlay_File_SDK.read_splameiplay_data(payload)
+    result = splameiplay_file_sdk.read_splameiplay_data(payload)
 
     assert result.file_version == 1.1
     assert result.file_type == "Hello"
@@ -36,41 +36,41 @@ def test_splameiplay_read_failure():
 
     try:
         payload[0] = "Version=1.0"
-        SplameiPlay_File_SDK.read_splameiplay_data(payload)
+        splameiplay_file_sdk.read_splameiplay_data(payload)
         pytest.fail("Accepted the new payload (file) despite the version being invalid!")
-    except SplameiPlay_File_SDK.CustomFileParseException:
+    except splameiplay_file_sdk.CustomFileParseException:
         print("Test one pass!")
 
     try:
         payload[0] = "Version=1.1"
         payload[1] = "Type=Hello Hi"
         print(payload)
-        SplameiPlay_File_SDK.read_splameiplay_data(payload)
+        splameiplay_file_sdk.read_splameiplay_data(payload)
         pytest.fail("Accepted the new payload (file) despite the type being invalid!")
-    except SplameiPlay_File_SDK.CustomFileSyntaxException:
+    except splameiplay_file_sdk.CustomFileSyntaxException:
         print("Test two pass!")
 
     try:
         payload[1] = "Type=Hello"
         payload[2] = "TypeVersion=Hi"
-        SplameiPlay_File_SDK.read_splameiplay_data(payload)
+        splameiplay_file_sdk.read_splameiplay_data(payload)
         pytest.fail("Accepted the new payload (file) despite the type version being invalid!")
-    except SplameiPlay_File_SDK.CustomFileReadException:
+    except splameiplay_file_sdk.CustomFileReadException:
         print("Test three pass!")
 
     try:
         payload[2] = "TypeVersion=1.1"
         payload.append("Hello World=Hi")
-        SplameiPlay_File_SDK.read_splameiplay_data(payload)
+        splameiplay_file_sdk.read_splameiplay_data(payload)
         pytest.fail("Accepted the new payload (file) despite the a key being invalid!")
-    except SplameiPlay_File_SDK.CustomFileSyntaxException:
+    except splameiplay_file_sdk.CustomFileSyntaxException:
         print("Test four pass!")
 
     try:
         payload[8] = "/Hello World"
-        SplameiPlay_File_SDK.read_splameiplay_data(payload)
+        splameiplay_file_sdk.read_splameiplay_data(payload)
         pytest.fail("Accepted the new payload (file) despite the a section being invalid!")
-    except SplameiPlay_File_SDK.CustomFileSyntaxException:
+    except splameiplay_file_sdk.CustomFileSyntaxException:
         print("Test five pass!")
 
 def test_splameiplay_save():
@@ -88,7 +88,7 @@ Hi
 
 Key=Line\\nValue"""
 
-    result = SplameiPlay_File_SDK.save_splameiplay_data(type, typeVersion, payload)
+    result = splameiplay_file_sdk.save_splameiplay_data(type, typeVersion, payload)
 
     assert result == expectedResult
 
@@ -100,24 +100,24 @@ def test_splameiplay_save_failure():
     try:
         payload["NewSection"] = {"Key": "Hello=World"}
 
-        SplameiPlay_File_SDK.save_splameiplay_data(type, typeVersion, payload, allowEqualSignsInContentValues=False)
+        splameiplay_file_sdk.save_splameiplay_data(type, typeVersion, payload, allowEqualSignsInContentValues=False)
         pytest.fail("Accepted the new payload (file) despite being told to disallow equal signs!")
-    except SplameiPlay_File_SDK.CustomFileParseException:
+    except splameiplay_file_sdk.CustomFileParseException:
         print("Test one pass!")
 
     try:
         payload["NewSection2"] = {"Hello World": "Hello World"}
 
-        SplameiPlay_File_SDK.save_splameiplay_data(type, typeVersion, payload)
+        splameiplay_file_sdk.save_splameiplay_data(type, typeVersion, payload)
         pytest.fail("Accepted the new payload (file) despite having an invalid key!")
-    except SplameiPlay_File_SDK.CustomFileParseException:
+    except splameiplay_file_sdk.CustomFileParseException:
         print("Test two pass!")
 
     type = "Hello World"
     try:
         payload["NewSection2"] = {"Key": "Hello=World"}
 
-        SplameiPlay_File_SDK.save_splameiplay_data(type, typeVersion, payload)
+        splameiplay_file_sdk.save_splameiplay_data(type, typeVersion, payload)
         pytest.fail("Accepted the new payload (file) despite having an invalid type!")
-    except SplameiPlay_File_SDK.CustomFileSyntaxException:
+    except splameiplay_file_sdk.CustomFileSyntaxException:
         print("Test three pass!")

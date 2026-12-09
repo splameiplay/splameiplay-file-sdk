@@ -12,8 +12,8 @@
  See the License for the specific language governing permissions and
  limitations under the License."""
 
-from SplameiPlay_File_SDK._Helper import Helper
-import SplameiPlay_File_SDK
+from splameiplay_file_sdk._Helper import Helper
+import splameiplay_file_sdk
 import pytest
 
 def test_header():
@@ -92,7 +92,7 @@ def test_file_ext_check():
         Helper.checkFileExt(filename)
 
         pytest.fail(f"'{filename}' was accepted but shouldn't be!")
-    except SplameiPlay_File_SDK.CustomFileSyntaxException:
+    except splameiplay_file_sdk.CustomFileSyntaxException:
         print("Test four pass!")
 
 def test_key_value_str_conversion():
