@@ -62,9 +62,9 @@ def read_splameiplay_data(splameiplayData: List[str]) -> SplameiPlay_File_Data:
         The parsed content of the SplameiPlay file
 
     Raises:
-        CustomFileReadException
-        CustomFileSyntaxException
-        CustomFileParseException
+        CustomFileReadException: Raised when an error occurs when reading the file
+        CustomFileSyntaxException: Raiesd when a syntax error occurs
+        CustomFileParseException: Raised when an error occurs when parsing the file
     """
 
     lines = splameiplayData
