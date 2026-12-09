@@ -33,7 +33,7 @@ namespace SplameiPlay.SDK.Files
         /// <summary>
         /// The version of the SplameiPlay File SDK
         /// </summary>
-        public static Version version { get; } = new Version()
+        public static Version SdkVersion { get; } = new Version()
         {
             breaking = Assembly.GetExecutingAssembly().GetName().Version.Major,
             major = Assembly.GetExecutingAssembly().GetName().Version.Minor,
@@ -44,7 +44,7 @@ namespace SplameiPlay.SDK.Files
         /// <summary>
         /// Determains if the SplameiPlay File SDK is a pre-release version
         /// </summary>
-        public static bool isPreRelease { get; } = true;
+        public static bool IsPreRelease { get; } = true;
 
         /// <summary>
         /// Simple marco polo repeater. Use to verify the SDK is working

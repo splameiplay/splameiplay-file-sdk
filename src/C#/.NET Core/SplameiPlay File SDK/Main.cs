@@ -30,7 +30,7 @@ public static class SplameiplayFiles
     /// <summary>
     /// The version of the SplameiPlay File SDK
     /// </summary>
-    public static Version version { get; } = new Version()
+    public static Version SdkVersion { get; } = new Version()
     {
 #pragma warning disable CS8602 // Dereference of a possibly null reference.
         breaking = Assembly.GetExecutingAssembly().GetName().Version.Major,
@@ -43,7 +43,7 @@ public static class SplameiplayFiles
     /// <summary>
     /// Determains if the SplameiPlay File SDK is a pre-release version
     /// </summary>
-    public static bool isPreRelease { get; } = true;
+    public static bool IsPreRelease { get; } = true;
 
     /// <summary>
     /// Simple marco polo repeater. Use to verify the SDK is working
