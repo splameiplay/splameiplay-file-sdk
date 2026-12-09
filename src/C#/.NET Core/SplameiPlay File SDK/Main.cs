@@ -46,11 +46,6 @@ public static class SplameiplayFiles
     public static bool isPreRelease { get; } = true;
 
     /// <summary>
-    /// The platform this version is built for
-    /// </summary>
-    public static string platform { get; } = ".NET Core";
-
-    /// <summary>
     /// Simple marco polo repeater. Use to verify the SDK is working
     /// </summary>
     /// <returns>Returns 'Polo!' and literally nothing else... ever</returns>
