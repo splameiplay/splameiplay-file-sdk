@@ -15,4 +15,4 @@
 from .Main import is_pre_release, get_platform, marco, read_splameiplay_data, save_splameiplay_data
 from .Exceptions import CustomFileSyntaxException, CustomFileParseException, CustomFileReadException
 
-__version__ = "1.0.0.0"
+__version__ = "0.0.0.2"
