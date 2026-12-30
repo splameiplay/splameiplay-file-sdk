@@ -10,6 +10,7 @@ header:
 
   paths-ignore:
     - 'THIRD_PARTY_LICENCES'
+    - "requirements.txt"
     - '**/*.md'
     - 'LICENCE'
     - 'NOTICE'
